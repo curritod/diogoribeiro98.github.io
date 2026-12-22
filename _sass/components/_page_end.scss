@@ -1,0 +1,29 @@
+// End-of-page bar: a line, a dot and a line across the full content width,
+// then some space before the bottom of the page (_includes/page_end.html)
+.page-end-space {
+  height: 120px;
+}
+
+.page-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-bottom: 60px;
+  padding-top: 60px;
+}
+
+// The two lines share the space left by the dot, so the bar spans the full
+// content width, the same as the text + image rows above it
+.page-divider .line {
+  height: 1px;
+  flex: 1;
+  background: black;
+}
+
+.page-divider .dot {
+  width: 15px;
+  height: 15px;
+  background: black;
+  border-radius: 50%;
+}

@@ -34,36 +34,6 @@
   margin-bottom: 2.0rem;
 }
 
-//End of page line
-.page-end-space {
-  height: 120px; // adjust as needed
-}
-
-.page-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding-bottom: 60px;
-  padding-top: 60px;
-}
-
-// The two lines share the space left by the dot, so the bar spans the full
-// content width, the same as the text + image rows above it
-.page-divider .line {
-  height: 1px;
-  flex: 1;
-  background: black;
-}
-
-.page-divider .dot {
-  width: 15px;
-  height: 15px;
-  background: black;
-  border-radius: 50%;
-}
-
-
 // Research interests: text on the left, round illustration on the right
 .interest {
   display: grid;
