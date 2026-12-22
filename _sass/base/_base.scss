@@ -29,3 +29,98 @@ body {
   background-color: abstracts.$background-light;
   line-height: 1.6;
 }
+// Page transitions: the old page fades out sliding left, the new one fades in
+// from the right. Uses cross-document view transitions; browsers without
+// support simply navigate as before.
+@view-transition {
+  navigation: auto;
+}
+
+// The header gets its own transition layer and is swapped instantly (no
+// crossfade, no movement), so it stays put while the page changes beneath it
+.header {
+  view-transition-name: site-header;
+}
+
+// Keep it on top: to and from the welcome page the outgoing page has its own
+// layer, which would otherwise be stacked above the bar and fade over it
+::view-transition-group(site-header) { z-index: 1; }
+::view-transition-group(site-header),
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-old(root) {
+  animation: page-out 250ms ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 350ms ease-out both;
+}
+
+// To and from the welcome page: fade only, no slide. The welcome page is
+// captured under its own name, so its layer has no counterpart on the other
+// page and each side shows up alone (:only-child).
+// Fade out, then fade in: the pages look too different to crossfade (the
+// black hole would sit on top of the text).
+html.welcome {
+  view-transition-name: welcome;
+}
+
+// Leaving the welcome page: leave_fade.js has already faded the live scene
+// out, so the next page fades in straight away. (The short fade-out only
+// matters when leaving without the script, e.g. with the back button.)
+::view-transition-old(welcome) {
+  animation: page-fade-out 200ms ease-out both;
+}
+
+::view-transition-new(root):only-child {
+  animation: page-fade-in 300ms ease-out both;
+}
+
+// Going to the welcome page: the old page is nearly gone before it appears
+::view-transition-old(root):only-child {
+  animation: page-fade-out 200ms ease-out both;
+}
+
+::view-transition-new(welcome) {
+  animation: page-fade-in 300ms ease-out 150ms both;
+}
+
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

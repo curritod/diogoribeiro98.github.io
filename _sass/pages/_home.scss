@@ -81,3 +81,17 @@ $bh-bottom: 48.7%;
     --bhcolor: #{$background-dark};
 }
 
+// The 3D scene loads after the page, so fade its canvas in when the script
+// adds it instead of letting the black hole and stars pop in
+#canvas-container canvas {
+    animation: page-fade-in 400ms ease-out both;
+}
+
+// Set by leave_fade.js just before going to another page: the live scene and
+// card fade out (the header stays), then the browser navigates
+html.leaving #canvas-container,
+html.leaving .welcome_card {
+    opacity: 0;
+    transition: opacity 400ms ease-in-out;
+}
+
