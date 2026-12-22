@@ -1,0 +1,68 @@
+# Research interests shown on pages/research.md, in this order.
+# Images live in assets/images/research_interests/.
+# Optional link: the topic's own page. Shown only when topic_pages is true in
+# pages/research.md; it makes the title and the image link to that page.
+
+- title: Accretion Physics
+  link: /pages/research/accretion-physics.html
+  image: flare_diagram.png
+  alt: Black hole surrounded by an accretion disk
+  text: >
+    Accretion of gas onto Sgr A* produces large flux excursions in the Near Infrared.
+    With the GRAVITY instrument, we can spatially resolve this emission 
+    and track the motion of gas orbiting close to the event horizon.
+    In 2023, as part of the GRAVITY Collaboration, I modelled the astrometric and
+    polarimetric data with fully relativistic hot-spot models. We showed that
+    the mass of Sgr A* is contained within a few gravitational radii and measured 
+    the orientation of the accretion flow and its magnetic field.
+
+- title: Stellar Dynamics in Nuclear Star Clusters
+  link: /pages/research/stellar-dynamics.html
+  image: nsc_diagram.png
+  alt: Stars orbiting a central black hole in a dense cluster
+  text: >
+    The Milky Way's nuclear star cluster is the only one where the motion of 
+    individual stars can be resolved. By studying their distribution and dynamics
+    we can learn about the densest stellar systems in the universe. Understanding
+    the dynamical structure of these systems is of particular importance for 
+    future gravitational wave detectors like LISA. At MPE, I contribute to the 
+    long-term monitoring of the Galactic Centre and model the motion of its stars
+    to reconstruct their spatial and orbital distribution. 
+
+- title: Tests of General Relativity
+  link: /pages/research/tests-of-general-relativity.html
+  image: ppn_diagram.jpg
+  alt: Abstract painting of geometric shapes inside a circle
+  text: >
+    Stars orbiting Sgr A* probe gravitational field strengths largely
+    inaccessible to solar system or pulsar timing experiments. As part
+    of my PhD, I explored the importance of incorporating 
+    the Post-Newtonian formalism in the analysis of high-precision astrometric data 
+    of stars in the Galactic Centre and performed the first self-consistent test of
+    the parametrised post-Newtonian parameters near a supermassive black hole. 
+    
+- title: Optical Interferometry
+  link: /pages/research/optical-interferometry.html
+  image: fringes.jpg
+  alt: Interference fringes
+  text: >
+    Detecting relativistic effects near Sgr A* requires angular resolutions only achievable with interferometric
+    instruments like GRAVITY. As part of the GRAVITY
+    Collaboration, I actively contribute to the improvement of the instrument,
+    routinely observe the Galactic Centre and maintain several software tools
+    used to process and analyse data.
+
+- title: Gravitational Waves and Superradiance
+  link: /pages/research/gravitational-waves.html
+  image: gw_diagram.png
+  alt: Two black holes spiralling towards each other
+  text: >
+    The nature of dark matter represents one of the most interesting open 
+    problems in astrophysics. Before my PhD, together with Miguel Zilhão and Vitor
+    Cardoso, I studied how binary systems of black holes can help us
+    uncover the nature of this matter through a process called superradiance.
+    Our results provided the first demonstration that superradiance occurs 
+    for highly asymmetric systems, and that compact binaries may be used 
+    as particle detectors.
+    
+    
