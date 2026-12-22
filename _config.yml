@@ -4,3 +4,7 @@ title: "Jekyll Actions Demo"
 
 disable_disk_cache: true
 ignore_theme_config: true
+
+# Keep local helper scripts out of the built site
+exclude:
+  - serve.sh
