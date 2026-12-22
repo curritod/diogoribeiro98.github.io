@@ -4,6 +4,12 @@
 .header {
   width: 100%;
   padding: 20px 0;
+
+  // The header is its own layer (view-transition-name in _base.scss), which
+  // traps the phone menu's z-index inside it; lift the whole header above the
+  // page so the open menu covers everything, e.g. the welcome card
+  position: relative;
+  z-index: 10;
 }
 
 .header-inner {
@@ -31,6 +37,7 @@
     text-decoration: none;
     font-family: abstracts.$font-heading;
     font-weight: 700 !important;
+    white-space: nowrap;
     align-items: center;
     z-index: 999;
 }
@@ -52,6 +59,7 @@
     font-size: 20px;
     color: black;
     font-weight: 500;
+    white-space: nowrap;
     text-decoration: none;
     z-index: 999;
 }

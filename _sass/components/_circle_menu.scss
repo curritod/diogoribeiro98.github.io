@@ -59,15 +59,23 @@
 
     opacity: 0;
     // transform: translateY(10px);
-    transition: opacity 0.8s ease 0.4s, transform 0.0s ease;
+
+    // While closed the links are invisible: keep them unclickable and out of
+    // the tab order too, or they float over the middle of every page. The
+    // visibility switch waits until the fade-out has finished.
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.8s ease 0.4s, transform 0.0s ease, visibility 0s linear 1.2s;
 
     z-index: 1001; // above circle
-    pointer-events: auto;
 }
 
 .dropdown-menu.active ul {
     opacity: 1;
     transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.8s ease 0.4s, transform 0.0s ease, visibility 0s;
 }
 
 .dropdown-menu ul li {
