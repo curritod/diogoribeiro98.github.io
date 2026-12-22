@@ -48,9 +48,11 @@
   padding-top: 60px;
 }
 
+// The two lines share the space left by the dot, so the bar spans the full
+// content width, the same as the text + image rows above it
 .page-divider .line {
   height: 1px;
-  width: 40%;
+  flex: 1;
   background: black;
 }
 
