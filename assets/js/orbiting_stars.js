@@ -37,7 +37,12 @@ let isDragging = false;
 let previousMousePosition = { x: 0, y: 0 };
 let theta = 0; // Horizontal rotation
 let phi = 0;   // Vertical rotation
-let distance = 20;
+// Camera distance. The welcome card is placed just below the black hole as
+// seen from minDistance (see $bh-bottom in _home.scss), so zooming in past it
+// would make the black hole cover the text: only zooming out is allowed.
+const minDistance = 20;
+const maxDistance = 2000;
+let distance = minDistance;
 let autoRotate = true;
 const autoRotateSpeed = 0.001;
 
@@ -77,7 +82,7 @@ document.addEventListener('mouseup', () => {
 document.addEventListener('wheel', (e) => {
     e.preventDefault();
     distance += e.deltaY * 0.01;
-    distance = Math.max(2, Math.min(2000, distance));
+    distance = Math.max(minDistance, Math.min(maxDistance, distance));
 }, { passive: false });
 
 function updateCamera() {
