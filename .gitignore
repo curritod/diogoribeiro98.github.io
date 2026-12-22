@@ -6,3 +6,6 @@ vendor
 
 Gemfile.lock
 .vscode/settings.json
+
+# Design drafts and backups, kept local
+_design/
